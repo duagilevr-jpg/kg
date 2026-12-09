@@ -3691,15 +3691,7 @@ const count=t=>{const p=ease(Math.min(1,(t-start)/dur));ct.textContent=Math.roun
 requestAnimationFrame(count);
 setTimeout(finish,5000);
 
-setTimeout(()=>{
- const sec=$('.mp2');
- $('.mtabs button[data-m="inf"]').click();showP(pins[0]);
- setTimeout(()=>{
-  const c=sec.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.id=e.id+'-inf');c.id='masterplan-infrastructure';sec.after(c);
-  $('.mtabs button[data-m="res"]').click();c.querySelector('.mtabs button[data-m="inf"]').classList.add('on');showB(bds.find(b=>b.dataset.n==='A-12')||bds[20]);
-  iRoom('living');iShow(ihs.find(h=>h.classList.contains('on')&&h.dataset.k==='h3'));
- },700);
-},1500);
+setTimeout(()=>{showB(bds.find(b=>b.dataset.n==='A-12')||bds[20]);iRoom('living');iShow(ihs.find(h=>h.classList.contains('on')&&h.dataset.k==='h3'))},1500);
 }
 </script>
 </body>

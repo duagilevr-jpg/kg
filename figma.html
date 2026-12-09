@@ -506,7 +506,7 @@ p{margin:0;max-width:60ch}
 .bd{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer;transition:fill .35s,stroke .35s}
 .bd:hover,.bd.on{fill:rgba(255,255,255,.2);stroke:#fff}
 .bd.hl{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.75)}
-.mp2.peek .bd{stroke:rgba(255,255,255,.55)}
+
 .mp2.inf .bd{pointer-events:none;opacity:0}
 .pin{cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
 .mp2.inf .pin{opacity:1;pointer-events:auto}
@@ -3690,6 +3690,16 @@ requestAnimationFrame(()=>pre.classList.add('go'));
 const count=t=>{const p=ease(Math.min(1,(t-start)/dur));ct.textContent=Math.round(p*100);pln.style.setProperty('--p',p);if(p<1)requestAnimationFrame(count);else setTimeout(finish,300)};
 requestAnimationFrame(count);
 setTimeout(finish,5000);
+
+setTimeout(()=>{
+ const sec=$('.mp2');
+ $('.mtabs button[data-m="inf"]').click();showP(pins[0]);
+ setTimeout(()=>{
+  const c=sec.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.id=e.id+'-inf');c.id='masterplan-infrastructure';sec.after(c);
+  $('.mtabs button[data-m="res"]').click();c.querySelector('.mtabs button[data-m="inf"]').classList.add('on');showB(bds.find(b=>b.dataset.n==='A-12')||bds[20]);
+  iRoom('living');iShow(ihs.find(h=>h.classList.contains('on')&&h.dataset.k==='h3'));
+ },700);
+},1500);
 }
 </script>
 </body>

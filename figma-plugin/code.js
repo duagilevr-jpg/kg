@@ -16,13 +16,17 @@ function applyBox(node,n){
  if(n.strokes){node.strokes=[{type:'SOLID',color:rgb(n.strokes.c),opacity:n.strokes.c.a}];node.strokeAlign='INSIDE';const [t,r,b,l]=n.strokes.w;if(t===r&&r===b&&b===l)node.strokeWeight=t;else if('strokeTopWeight' in node){node.strokeTopWeight=t;node.strokeRightWeight=r;node.strokeBottomWeight=b;node.strokeLeftWeight=l}}
  if(n.opacity!=null&&n.opacity<1)node.opacity=n.opacity;
  if(n.effects&&n.effects.length)node.effects=n.effects.map(e=>({type:'BACKGROUND_BLUR',radius:e.r,visible:true}))}
-let count=0;
+let count=0;const shift=new Map(),hug=new Set();
 async function make(n){count++;if(count%150===0)figma.ui.postMessage({text:'Building… '+count+' layers'});
  const W=Math.max(0.01,n.w),H=Math.max(0.01,n.h);
  if(n.type==='text'){const t=figma.createText();const first=fontKey(n.runs[0].fam,n.runs[0].w);const f0=(await ensureFont(first))||(await ensureFont(fallback));t.fontName=f0;
   const chars=n.runs.map(r=>r.t).join('');t.characters=chars;let i=0;
   for(const r of n.runs){const e=i+r.t.length;if(e>i){const f=(await ensureFont(fontKey(r.fam,r.w)))||f0;t.setRangeFontName(i,e,f);t.setRangeFontSize(i,e,Math.max(1,r.size));t.setRangeFills(i,e,[{type:'SOLID',color:rgb(r.c),opacity:r.c.a*(r.op??1)}]);if(r.ls)t.setRangeLetterSpacing(i,e,{value:r.ls,unit:'PIXELS'});if(r.u)t.setRangeTextDecoration(i,e,'UNDERLINE')}i=e}
-  t.lineHeight={value:n.lh,unit:'PIXELS'};t.textAlignHorizontal=n.align;t.textAutoResize='NONE';t.resize(W,H);t.name=n.name||chars.slice(0,40);if(n.opacity!=null&&n.opacity<1)t.opacity=n.opacity;return t}
+  t.lineHeight={value:n.lh,unit:'PIXELS'};t.textAlignHorizontal=n.align;t.name=n.name||chars.slice(0,40);if(n.opacity!=null&&n.opacity<1)t.opacity=n.opacity;
+  const lines=Math.max(1,Math.round(H/n.lh));let dx=0;
+  if(lines===1&&chars.indexOf('\n')<0){t.textAutoResize='WIDTH_AND_HEIGHT';const nw=t.width;if(nw<=W){t.textAutoResize='HEIGHT';t.resize(W,Math.max(1,t.height))}else{hug.add(t.id);dx=n.align==='CENTER'?(W-nw)/2:n.align==='RIGHT'?W-nw:0}}
+  else{t.textAutoResize='HEIGHT';t.resize(W,H);let k=1;while(t.height>H+n.lh*.5&&k<1.16){k+=.02;t.resize(W*k,H)}dx=n.align==='CENTER'?(W-W*k)/2:n.align==='RIGHT'?W-W*k:0}
+  shift.set(t.id,dx);return t}
  if(n.type==='img'){const r=figma.createRectangle();r.name=n.name||'Photo';r.resize(W,H);r.fills=await paints([{type:'img',src:n.src}]);applyBox(r,n);return r}
  if(n.type==='rect'){const r=figma.createRectangle();r.name=n.name||'Shape';r.resize(W,H);r.fills=await paints(n.fills);applyBox(r,n);return r}
  if(n.type==='svg'){try{const s=figma.createNodeFromSvg(n.svg);s.name=n.name||'Icon';s.resize(W,H);s.clipsContent=true;if(n.opacity<1)s.opacity=n.opacity;return s}catch(e){return null}}
@@ -30,8 +34,8 @@ async function make(n){count++;if(count%150===0)figma.ui.postMessage({text:'Buil
  const L=n.layout;
  if(L){f.layoutMode=L.mode;f.itemSpacing=L.gap;f.paddingTop=L.pa.t;f.paddingBottom=L.pa.b;f.paddingLeft=L.pa.l;f.paddingRight=L.pa.r;f.primaryAxisAlignItems='MIN';f.counterAxisAlignItems=L.cross||'MIN';f.primaryAxisSizingMode='FIXED';f.counterAxisSizingMode='FIXED';f.resize(W,H)}
  for(const c of n.children||[]){const cn=await make(c);if(!cn)continue;f.appendChild(cn);
-  if(L&&!c.abs){if('layoutSizingHorizontal' in cn){try{cn.layoutSizingHorizontal='FIXED';cn.layoutSizingVertical='FIXED'}catch(e){}}}
-  else{if(L)cn.layoutPositioning='ABSOLUTE';cn.x=c.x-n.x;cn.y=c.y-n.y}}
+  if(L&&!c.abs){if(cn.type==='TEXT'){try{cn.layoutSizingHorizontal=hug.has(cn.id)?'HUG':'FIXED';cn.layoutSizingVertical='HUG'}catch(e){}}else if('layoutSizingHorizontal' in cn){try{cn.layoutSizingHorizontal='FIXED';cn.layoutSizingVertical='FIXED'}catch(e){}}}
+  else{if(L)cn.layoutPositioning='ABSOLUTE';cn.x=c.x-n.x+(shift.get(cn.id)||0);cn.y=c.y-n.y}}
  if(L)f.resize(W,H);return f}
 figma.ui.onmessage=async m=>{if(m.type!=='build')return;count=0;
  let page=figma.currentPage;let x=0;for(const ch of page.children)x=Math.max(x,ch.x+ch.width+200);

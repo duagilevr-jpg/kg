@@ -23,7 +23,7 @@ async function make(n){count++;if(count%150===0)figma.ui.postMessage({text:'Buil
   const chars=n.runs.map(r=>r.t).join('');t.characters=chars;let i=0;
   for(const r of n.runs){const e=i+r.t.length;if(e>i){const f=(await ensureFont(fontKey(r.fam,r.w)))||f0;t.setRangeFontName(i,e,f);t.setRangeFontSize(i,e,Math.max(1,r.size));t.setRangeFills(i,e,[{type:'SOLID',color:rgb(r.c),opacity:r.c.a*(r.op??1)}]);if(r.ls)t.setRangeLetterSpacing(i,e,{value:r.ls,unit:'PIXELS'});if(r.u)t.setRangeTextDecoration(i,e,'UNDERLINE')}i=e}
   t.lineHeight={value:n.lh,unit:'PIXELS'};t.textAlignHorizontal=n.align;t.name=n.name||chars.slice(0,40);if(n.opacity!=null&&n.opacity<1)t.opacity=n.opacity;
-  const lines=Math.max(1,Math.round(H/n.lh));let dx=0;
+  const lines=n.lines||Math.max(1,Math.round(H/n.lh));let dx=0;
   if(lines===1&&chars.indexOf('\n')<0){t.textAutoResize='WIDTH_AND_HEIGHT';const nw=t.width;if(nw<=W){t.textAutoResize='HEIGHT';t.resize(W,Math.max(1,t.height))}else{hug.add(t.id);dx=n.align==='CENTER'?(W-nw)/2:n.align==='RIGHT'?W-nw:0}}
   else{t.textAutoResize='HEIGHT';t.resize(W,H);let k=1;while(t.height>H+n.lh*.5&&k<1.16){k+=.02;t.resize(W*k,H)}dx=n.align==='CENTER'?(W-W*k)/2:n.align==='RIGHT'?W-W*k:0}
   shift.set(t.id,dx);return t}

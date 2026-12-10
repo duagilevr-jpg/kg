@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+body{margin:0;font:13px/1.45 Inter,system-ui,sans-serif;color:#1f2b23;background:#f3efe6}
+.w{padding:18px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:15px;font-weight:600}
+label{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#fff;cursor:pointer}
+button{height:40px;border:0;border-radius:10px;background:#1f2b23;color:#f3efe6;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}
+#log{font-size:12px;color:#6b7a61;min-height:18px}
+</style></head><body><div class="w">
+<h1>King’s Garden Collection</h1>
+<div id="list"></div>
+<button id="go">Import</button>
+<div id="log">Loading list…</div>
+</div>
+<script>
+const BASE='https://duagilevr-jpg.github.io/kg/figma-export/';
+const list=document.getElementById('list'),log=document.getElementById('log'),go=document.getElementById('go');
+let items=[];
+fetch(BASE+'index.json?'+Date.now()).then(r=>r.json()).then(d=>{items=d;list.innerHTML=d.map((it,i)=>`<label><input type="checkbox" checked data-i="${i}"> ${it.name}</label>`).join('');log.textContent=''}).catch(e=>{log.textContent='Could not load list: '+e});
+go.onclick=async()=>{go.disabled=true;const sel=[...list.querySelectorAll('input:checked')].map(i=>items[+i.dataset.i]);const docs=[];
+ for(const it of sel){log.textContent='Downloading '+it.name+'…';const d=await (await fetch(BASE+it.file+'?'+Date.now())).json();docs.push({name:it.name,root:d})}
+ log.textContent='Building in Figma…';parent.postMessage({pluginMessage:{type:'build',docs}},'*')};
+onmessage=e=>{const m=e.data.pluginMessage;if(!m)return;log.textContent=m.text;if(m.done)go.disabled=false};
+</script></body></html>

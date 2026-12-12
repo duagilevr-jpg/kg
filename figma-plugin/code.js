@@ -42,7 +42,7 @@ async function make0(n){count++;if(count%25===0){say('Building '+cur+'… '+coun
  if(n.type==='svg'){try{const s=figma.createNodeFromSvg(n.svg);s.name=n.name||'Icon';s.resize(W,H);s.clipsContent=true;if(n.opacity<1)s.opacity=n.opacity;return s}catch(e){return null}}
  const f=figma.createFrame();f.name=n.name||'Frame';f.resize(W,H);f.fills=await paints(n.fills);f.clipsContent=!!n.clip;applyBox(f,n);
  const L=n.layout;
- if(L){f.layoutMode=L.mode;f.itemSpacing=L.gap;f.paddingTop=L.pa.t;f.paddingBottom=L.pa.b;f.paddingLeft=L.pa.l;f.paddingRight=L.pa.r;f.primaryAxisAlignItems='MIN';f.counterAxisAlignItems=L.cross||'MIN';f.primaryAxisSizingMode='FIXED';f.counterAxisSizingMode='FIXED';f.resize(W,H)}
+ if(L){const P=v=>Math.max(0,Math.round((v||0)*100)/100);f.layoutMode=L.mode;f.itemSpacing=P(L.gap);f.paddingTop=P(L.pa.t);f.paddingBottom=P(L.pa.b);f.paddingLeft=P(L.pa.l);f.paddingRight=P(L.pa.r);f.primaryAxisAlignItems='MIN';f.counterAxisAlignItems=L.cross||'MIN';f.primaryAxisSizingMode='FIXED';f.counterAxisSizingMode='FIXED';f.resize(W,H)}
  for(const c of n.children||[]){const cn=await make(c);if(!cn)continue;try{f.appendChild(cn)}catch(e){errs.push(cur+' › append '+(c.name||'')+': '+e.message);try{cn.remove()}catch(_){}continue}
   if(L&&!c.abs){if(cn.type==='TEXT'){try{cn.layoutSizingHorizontal=hug.has(cn.id)?'HUG':'FIXED';cn.layoutSizingVertical='HUG'}catch(e){}}else if('layoutSizingHorizontal' in cn){try{cn.layoutSizingHorizontal='FIXED';cn.layoutSizingVertical='FIXED'}catch(e){}}}
   else{if(L)cn.layoutPositioning='ABSOLUTE';cn.x=c.x-n.x+(shift.get(cn.id)||0);cn.y=c.y-n.y}}

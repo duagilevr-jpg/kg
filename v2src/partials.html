@@ -1,0 +1,87 @@
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#16241a">
+<link rel="icon" href="data:image/svg+xml,{{FAVICON}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Inter:wght@300;400;500&family=Noto+Sans+Georgian:wght@300;400;500&family=Questrial&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<!--/HEAD-->
+<!--HEADER-->
+<header class="hd" id="hd">
+<a class="brand" href="index.html" aria-label="King's Garden Collection">{{LOCKUP}}</a>
+<nav class="hnav" aria-label="Primary">
+<a href="index.html#masterplan" data-i="n_mp">Masterplan</a>
+<a href="index.html#collections" data-i="n_res">Residences</a>
+<a href="index.html#life" data-i="n_life">Lifestyle</a>
+<a href="index.html#location" data-i="n_loc">Location</a>
+</nav>
+<div class="hr">
+<div class="lang" role="group" aria-label="Language"><button data-l="ka">GE</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+<a class="btn sm hcta" href="#visit" data-i="n_visit">Book a visit</a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+<div class="menu-k">{{K}}</div>
+<nav class="mnav">
+<a href="index.html#idea"><small>01</small><span data-i="n_idea">The idea</span></a>
+<a href="index.html#masterplan"><small>02</small><span data-i="n_mp">Masterplan</span></a>
+<a href="index.html#collections"><small>03</small><span data-i="n_res">Residences</span></a>
+<a href="index.html#life"><small>04</small><span data-i="n_life">Lifestyle</span></a>
+<a href="index.html#architecture"><small>05</small><span data-i="n_arch">Architecture</span></a>
+<a href="index.html#location"><small>06</small><span data-i="n_loc">Location</span></a>
+<a href="#visit"><small>07</small><span data-i="n_visit">Book a visit</span></a>
+</nav>
+<div class="mfoot">
+<div class="lang" role="group" aria-label="Language"><button data-l="ka">GE</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+<a class="tel" href="tel:+995575778877">+995 575 77 88 77</a>
+<span data-i="f_addr">Shavnabada plateau, Krtsanisi, Tbilisi</span>
+</div>
+</div>
+<!--/HEADER-->
+<!--VISIT-->
+<section class="visit dark" id="visit">
+<div class="visit-k" aria-hidden="true">{{K}}</div>
+<div class="wrap visit-g">
+<div class="visit-l">
+<span class="lab rv" data-i="v_lab">Private visit</span>
+<h2 class="h2 rv" data-i="v_h">See the plateau<br>for yourself.</h2>
+<p class="rv" data-i="v_p">Our team will arrange a private tour of the site, the sales gallery and the masterplan model — at a time that suits you.</p>
+<div class="visit-c rv">
+<a class="tel" href="tel:+995575778877">+995 575 77 88 77</a>
+<a href="https://wa.me/995575778877" target="_blank" rel="noopener">WhatsApp</a>
+<a href="mailto:info@kingsgarden.ge">info@kingsgarden.ge</a>
+</div>
+</div>
+<form class="vform rv" id="vform" novalidate>
+<div class="fr"><label><span data-i="f_name">Name</span><input name="name" required autocomplete="name"></label><label><span data-i="f_phone">Phone</span><input name="phone" type="tel" required autocomplete="tel"></label></div>
+<fieldset><legend data-i="f_int">Interested in</legend>
+<div class="chips"><label><input type="radio" name="int" value="villa" checked><span data-i="c_v">Private villa</span></label><label><input type="radio" name="int" value="garden"><span data-i="c_g">Garden residence</span></label><label><input type="radio" name="int" value="apt"><span data-i="c_l">Apartment</span></label></div></fieldset>
+<fieldset><legend data-i="f_via">Preferred contact</legend>
+<div class="chips"><label><input type="radio" name="via" value="wa" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="tg"><span>Telegram</span></label><label><input type="radio" name="via" value="call"><span data-i="f_call">Call</span></label></div></fieldset>
+<input type="hidden" name="unit" id="funit">
+<label class="full"><span data-i="f_msg">Message</span><input name="msg"></label>
+<button class="btn light big" type="submit"><span data-i="f_send">Request a private visit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<p class="fnote" data-i="f_note">By sending the form you agree to be contacted about King's Garden Collection.</p>
+<p class="fok" data-i="f_ok">Thank you. We will contact you shortly.</p>
+</form>
+</div>
+</section>
+<!--/VISIT-->
+<!--FOOTER-->
+<footer class="ft dark">
+<div class="wrap">
+<div class="ft-top">
+<a class="ft-brand" href="index.html" aria-label="King's Garden Collection">{{LOCKUP}}</a>
+<div class="ft-cols">
+<div><span class="lab" data-i="ft_nav">Explore</span><a href="index.html#masterplan" data-i="n_mp">Masterplan</a><a href="index.html#collections" data-i="n_res">Residences</a><a href="index.html#life" data-i="n_life">Lifestyle</a><a href="index.html#location" data-i="n_loc">Location</a></div>
+<div><span class="lab" data-i="ft_con">Contact</span><a class="tel" href="tel:+995575778877">+995 575 77 88 77</a><a href="mailto:info@kingsgarden.ge">info@kingsgarden.ge</a><span data-i="f_addr">Shavnabada plateau, Krtsanisi, Tbilisi</span></div>
+<div><span class="lab" data-i="ft_soc">Follow</span><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/995575778877" target="_blank" rel="noopener">WhatsApp</a></div>
+</div>
+</div>
+<div class="ft-bot"><span>© 2026 King's Garden Collection</span><span data-i="ft_disc">Concept stage. Images, plans and figures are indicative and may change.</span><a href="#top" class="totop" data-i="ft_top">Back to top</a></div>
+</div>
+</footer>
+<!--/FOOTER-->
